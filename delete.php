@@ -1,0 +1,9 @@
+<?php
+require 'config.php';
+$id = $_GET['id'] ?? 0;
+
+$stmt = $pdo->prepare("DELETE FROM mahasiswa WHERE id=:id");
+$stmt->execute(['id'=>$id]);
+header("Location: index.php");
+exit;
+?>
